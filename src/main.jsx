@@ -8,9 +8,10 @@ document.documentElement.classList.add("js");
 
 // The single-file preview has no server, so it keeps routes in memory instead of the URL.
 const Router = __MEMORY_ROUTER__ ? MemoryRouter : BrowserRouter;
+const routerProps = __MEMORY_ROUTER__ ? {} : { basename: import.meta.env.BASE_URL };
 
 createRoot(document.getElementById("root")).render(
-  <React.StrictMode><Router><App /></Router></React.StrictMode>
+  <React.StrictMode><Router {...routerProps}><App /></Router></React.StrictMode>
 );
 
 // ---- Boot loader -----------------------------------------------------------
