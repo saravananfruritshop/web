@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { NAV, SITE } from "../../data/site";
 import { img } from "../../lib/images";
-import { sectionTo } from "../../lib/links";
+import { pageTo } from "../../lib/links";
 import { waLink } from "../../lib/whatsapp";
 
 const LINKS = NAV.filter((n) => n.id !== "home" && n.id !== "contact");
@@ -19,7 +19,7 @@ export default function Footer() {
         </div>
         <nav className="foot-col" aria-label="Footer">
           <h4>Explore</h4>
-          {LINKS.map((n) => <Link key={n.id} to={sectionTo(n.id)}>{n.label}</Link>)}
+          {LINKS.map((n) => <Link key={n.id} to={pageTo(n.id)}>{n.label}</Link>)}
         </nav>
         <div className="foot-col">
           <h4>Get in touch</h4>

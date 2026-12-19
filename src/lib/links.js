@@ -1,2 +1,2 @@
-// Link target for a section of the home page, e.g. sectionTo("about") -> "/#about".
-export const sectionTo = (id) => ({ pathname: "/", hash: `#${id}` });
+// Clean, bookmarkable page routes used by the primary navigation.
+export const pageTo = (id) => id === "home" ? "/" : `/${id}`;

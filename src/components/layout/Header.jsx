@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { NAV, NAV_IDS, SITE } from "../../data/site";
+import { NAV, SITE } from "../../data/site";
 import { img } from "../../lib/images";
-import { sectionTo } from "../../lib/links";
-import { useScrollSpy } from "../../hooks/useScrollSpy";
+import { pageTo } from "../../lib/links";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const { pathname, key } = useLocation();
-  const active = useScrollSpy(NAV_IDS, pathname === "/");
+  const active = pathname === "/" ? "home" : pathname.replace(/^\//, "").split("/")[0];
 
   useEffect(() => setOpen(false), [pathname, key]);
   useEffect(() => {
@@ -26,7 +25,7 @@ export default function Header() {
         </Link>
         <nav id="nav" className={open ? "open" : ""} aria-label="Main">
           {NAV.map((n) => (
-            <Link key={n.id} to={sectionTo(n.id)} className={active === n.id ? "active" : ""} aria-current={active === n.id ? "true" : undefined}>{n.label}</Link>
+            <Link key={n.id} to={pageTo(n.id)} className={active === n.id ? "active" : ""} aria-current={active === n.id ? "page" : undefined}>{n.label}</Link>
           ))}
         </nav>
         <div className="actions">

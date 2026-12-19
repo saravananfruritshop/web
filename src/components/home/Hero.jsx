@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { img } from "../../lib/images";
-import { sectionTo } from "../../lib/links";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 export default function Hero() {
@@ -36,8 +35,8 @@ export default function Hero() {
         <h1>From Indian farms <em>to the world.</em></h1>
         <p className="lead">Premium banana varieties and carefully selected fresh fruits for retail customers, wholesalers and international buyers.</p>
         <div className="cta">
-          <Link className="btn btn-yellow" to={sectionTo("bananas")}>Shop bananas</Link>
-          <Link className="btn btn-light" to={sectionTo("wholesale")}>Wholesale enquiry</Link>
+          <Link className="btn btn-yellow" to="/bananas">Shop bananas</Link>
+          <Link className="btn btn-light" to="/wholesale">Wholesale enquiry</Link>
         </div>
       </div>
     </section>
